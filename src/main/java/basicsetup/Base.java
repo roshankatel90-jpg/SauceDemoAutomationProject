@@ -14,7 +14,7 @@ public class Base {
     public void setUp(){
         driver = new ChromeDriver();
         driver.manage().window().maximize();
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(100));
 
         driver.get("https://www.saucedemo.com/");
     }

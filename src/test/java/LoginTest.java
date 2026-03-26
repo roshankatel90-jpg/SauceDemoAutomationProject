@@ -12,10 +12,9 @@ public class LoginTest extends Base {
         logObject.enterUserName("test_data");
         logObject.enterPassword("test");
         logObject.clickLoginButton();
-
         //Assertions for invalid Login with error message
-       // String currentUrl = driver.getCurrentUrl();
-      //  Assert.assertEquals(currentUrl,"https://www.saucedemo.com/","Epic sadface: Username and password do not match any user in this service");
+        // String currentUrl = driver.getCurrentUrl();
+        //  Assert.assertEquals(currentUrl,"https://www.saucedemo.com/","Epic sadface: Username and password do not match any user in this service");
 
         String actualErrorMessage = driver.findElement(By.tagName("h3")).getText();
         String expectedErrorMessage = "Epic sadface: Username and password do not match any user in this service";

@@ -16,6 +16,8 @@ public class CartPage {
     private By clickOnContinueButton=By.id("continue");
 
     private By clickOnFinishButton=By.id("finish");
+
+
     public void clickOnCheckoutButton(){
         driver.findElement(checkoutButton).click();
     }

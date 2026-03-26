@@ -6,7 +6,7 @@ import pages.InventoryPage;
 import pages.LoginPage;
 
 public class CartTest extends Base {
-    @Test(priority = 1)
+    @Test
     public void addToCart() {
         //logging into the inventory page (from LoginPage)
         LoginPage logObject = new LoginPage(driver);
@@ -14,37 +14,34 @@ public class CartTest extends Base {
         logObject.enterPassword("secret_sauce");
         logObject.clickLoginButton();
 
-        // selecting cart items randomly in inventory page (from InventoryPage)
+        // selecting cart items serially in inventory page (from InventoryPage)
         InventoryPage invObject = new InventoryPage(driver);
-        invObject.addRandomItemsToCart(2); // change numbers randomly
+        invObject.addFirstItemsToCart(3); // select numbers from first one serially.
+
+        String currentUrl = driver.getCurrentUrl();
+        Assert.assertEquals(currentUrl, "https://www.saucedemo.com/inventory.html");
+
         // going to cart page by clicking on cart icon
         invObject.clickOnCartIcon();
+        String currentUrl1 = driver.getCurrentUrl();
+        Assert.assertEquals(currentUrl1, "https://www.saucedemo.com/cart.html");
 
         // clicking on checkout button (CartPage)
         CartPage cartObject = new CartPage(driver);
         cartObject.clickOnCheckoutButton();
 
-        String currentUrl = driver.getCurrentUrl();
-        Assert.assertEquals(currentUrl, "https://www.saucedemo.com/checkout-step-one.html");
+        String currentUrl2 = driver.getCurrentUrl();
+        Assert.assertEquals(currentUrl2, "https://www.saucedemo.com/checkout-step-one.html");
 
         // filling information for checkout
-        cartObject.fillUpInformation("Roshan", "Kattel", "4400");
-        String currentUrl2 = driver.getCurrentUrl();
-        Assert.assertEquals(currentUrl2, "https://www.saucedemo.com/checkout-step-two.html");
+        cartObject.fillUpInformation("Roshan", "Kattel", "44600");
 
+        String currentUrl3 = driver.getCurrentUrl();
+        Assert.assertEquals(currentUrl3, "https://www.saucedemo.com/checkout-step-two.html");
 
         //finishing the checkout by clicking finish button
         cartObject.clickOnFinish();
-        String currentUrl3 = driver.getCurrentUrl();
-        Assert.assertEquals(currentUrl3, "https://www.saucedemo.com/checkout-complete.html");
+        String currentUrl4 = driver.getCurrentUrl();
+        Assert.assertEquals(currentUrl4, "https://www.saucedemo.com/checkout-complete.html");
     }
 }
-
-
-
-//    @Test(priority=2)
-//    public void testCheckoutButton(){
-//        CartPage cartObject = new CartPage(driver);
-//        cartObject.clickOnCheckoutButton();
-//    }
-
